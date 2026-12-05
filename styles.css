@@ -1,96 +1,69 @@
 /* ==========================================================================
-   Dora...♫ — Interactive 3D Paper-Flip Chill Art Folio
-   Scroll-driven open & close choreography + tactile 3D page turn on click
-   Palette grounded in dora395.png (#6a5276 twilight plum + #f2c6b6 peach glow)
+   Dora...♫ — Airy Four-Season 3D Art-Book Profile
+   Cover -> Spring (TikTok) -> Summer (Facebook) -> Autumn (Steam) -> Winter (Discord)
    ========================================================================== */
 
 :root,
-[data-mood="rain"] {
-  --bg-base: #110d18;
-  --bg-radial-1: rgba(106, 82, 118, 0.36);
-  --bg-radial-2: rgba(242, 198, 182, 0.13);
-
-  --cover-bg-1: #272034;
-  --cover-bg-2: #1b1525;
-  --page-bg-1: #221c2e;
-  --page-bg-2: #191423;
-  --card-bg: rgba(38, 31, 52, 0.78);
-  --card-hover: rgba(52, 42, 70, 0.92);
-  --chrome-bg: rgba(26, 20, 36, 0.74);
-
-  --border: rgba(208, 190, 228, 0.15);
-  --border-strong: rgba(242, 198, 182, 0.38);
-  --hairline-gold: rgba(242, 198, 182, 0.22);
-
-  --avatar-plum: #6a5276;
-  --accent: #f2c6b6;
-  --accent-soft: rgba(242, 198, 182, 0.14);
-  --lavender: #cbb8e0;
-  --ink: #f7f2fc;
-  --ink-secondary: #cdc2da;
-  --ink-muted: #988ba8;
-
-  --tiktok-ring: rgba(37, 244, 238, 0.34);
-  --fb-ring: rgba(96, 165, 250, 0.38);
-
-  --book-w: 420px;
-  --book-h: 556px;
-
-  /* Live scroll/click animation variables updated smoothly via JS */
-  --flip: 0;       /* 0 = closed, 1 = fully open */
-  --curl: 0;       /* sin(flip * PI): peaks at 90deg mid-turn */
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
+[data-season="cover"] {
+  --bg-top: #edf4f6;
+  --bg-bottom: #f7f3ec;
+  --wash-1: rgba(132, 186, 196, 0.28);
+  --wash-2: rgba(242, 196, 168, 0.24);
+  --accent: #3d7a82;
+  --accent-soft: rgba(61, 122, 130, 0.12);
+  --plane-color: #3d7a82;
+  --ink: #1e2936;
+  --ink-secondary: #4e5d6f;
+  --ink-muted: #7b8a9b;
+  --chrome: rgba(255, 255, 255, 0.78);
+  --border: rgba(30, 41, 54, 0.1);
+  --border-strong: rgba(61, 122, 130, 0.34);
+  --page-w: 424px;
+  --page-h: 536px;
 }
 
-[data-mood="dusk"] {
-  --bg-base: #181016;
-  --bg-radial-1: rgba(168, 92, 108, 0.34);
-  --bg-radial-2: rgba(246, 184, 138, 0.18);
-
-  --cover-bg-1: #30202a;
-  --cover-bg-2: #21151d;
-  --page-bg-1: #2a1c24;
-  --page-bg-2: #1e141a;
-  --card-bg: rgba(50, 34, 43, 0.78);
-  --card-hover: rgba(66, 45, 57, 0.92);
-  --chrome-bg: rgba(36, 23, 31, 0.76);
-
-  --border: rgba(246, 200, 178, 0.17);
-  --border-strong: rgba(246, 196, 152, 0.44);
-  --hairline-gold: rgba(246, 196, 152, 0.26);
-
-  --accent: #f6c498;
-  --accent-soft: rgba(246, 196, 152, 0.15);
-  --lavender: #e4b8c8;
-  --ink: #fdf5f2;
-  --ink-secondary: #dec6c3;
-  --ink-muted: #ab8f93;
+[data-season="spring"] {
+  --bg-top: #fdf2f6;
+  --bg-bottom: #f6eff8;
+  --wash-1: rgba(244, 152, 182, 0.28);
+  --wash-2: rgba(186, 224, 196, 0.24);
+  --accent: #d95b84;
+  --accent-soft: rgba(217, 91, 132, 0.12);
+  --plane-color: #d95b84;
+  --border-strong: rgba(217, 91, 132, 0.36);
 }
 
-[data-mood="midnight"] {
-  --bg-base: #0c111b;
-  --bg-radial-1: rgba(74, 106, 152, 0.3);
-  --bg-radial-2: rgba(140, 192, 220, 0.13);
+[data-season="summer"] {
+  --bg-top: #e8f5fc;
+  --bg-bottom: #f3fbf8;
+  --wash-1: rgba(96, 186, 245, 0.28);
+  --wash-2: rgba(252, 214, 124, 0.26);
+  --accent: #1d7ed6;
+  --accent-soft: rgba(29, 126, 214, 0.12);
+  --plane-color: #1d7ed6;
+  --border-strong: rgba(29, 126, 214, 0.36);
+}
 
-  --cover-bg-1: #1a2438;
-  --cover-bg-2: #121928;
-  --page-bg-1: #161f30;
-  --page-bg-2: #101725;
-  --card-bg: rgba(28, 39, 59, 0.78);
-  --card-hover: rgba(38, 52, 78, 0.92);
-  --chrome-bg: rgba(19, 27, 42, 0.76);
+[data-season="autumn"] {
+  --bg-top: #fcf2e6;
+  --bg-bottom: #f5e9dc;
+  --wash-1: rgba(235, 146, 86, 0.28);
+  --wash-2: rgba(102, 124, 184, 0.2);
+  --accent: #c86428;
+  --accent-soft: rgba(200, 100, 40, 0.12);
+  --plane-color: #c86428;
+  --border-strong: rgba(200, 100, 40, 0.38);
+}
 
-  --border: rgba(173, 198, 232, 0.15);
-  --border-strong: rgba(165, 212, 240, 0.4);
-  --hairline-gold: rgba(183, 218, 242, 0.24);
-
-  --accent: #b7daf2;
-  --accent-soft: rgba(183, 218, 242, 0.14);
-  --lavender: #a9bede;
-  --ink: #f1f6fc;
-  --ink-secondary: #c0cfe4;
-  --ink-muted: #8496b2;
+[data-season="winter"] {
+  --bg-top: #ecf2fc;
+  --bg-bottom: #e5ebf7;
+  --wash-1: rgba(124, 140, 248, 0.24);
+  --wash-2: rgba(164, 206, 244, 0.28);
+  --accent: #5562ea;
+  --accent-soft: rgba(85, 98, 234, 0.12);
+  --plane-color: #5562ea;
+  --border-strong: rgba(85, 98, 234, 0.38);
 }
 
 *,
@@ -99,24 +72,23 @@
   box-sizing: border-box;
 }
 
-html {
-  color-scheme: dark;
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: auto;
 }
 
 body {
-  margin: 0;
-  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
-  color: var(--ink);
-  background-color: var(--bg-base);
+  background: linear-gradient(155deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
   overflow-x: hidden;
-  transition: background-color 0.65s ease, color 0.45s ease;
+  transition: background 0.7s ease;
 }
 
 /* ==========================================================================
-   Ambient Background Layers
+   Ambient Sky Canvas & Soft Light Washes
    ========================================================================== */
 #ambient-canvas {
   position: fixed;
@@ -124,681 +96,430 @@ body {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  z-index: 0;
-  opacity: 0.78;
+  z-index: 1;
 }
 
-.ambient-glow {
+.sky-wash {
   position: fixed;
   border-radius: 999px;
-  filter: blur(115px);
+  filter: blur(110px);
   pointer-events: none;
   z-index: 0;
   transition: background 0.8s ease;
 }
 
-.ambient-glow--one {
-  top: -14%;
+.sky-wash--one {
+  top: -16%;
   left: -10%;
-  width: min(58vw, 700px);
-  height: min(58vw, 700px);
-  background: radial-gradient(circle, var(--bg-radial-1) 0%, transparent 70%);
+  width: min(56vw, 680px);
+  height: min(56vw, 680px);
+  background: radial-gradient(circle, var(--wash-1) 0%, transparent 70%);
 }
 
-.ambient-glow--two {
-  right: -12%;
-  bottom: -16%;
-  width: min(54vw, 640px);
-  height: min(54vw, 640px);
-  background: radial-gradient(circle, var(--bg-radial-2) 0%, transparent 72%);
+.sky-wash--two {
+  right: -10%;
+  bottom: -18%;
+  width: min(52vw, 640px);
+  height: min(52vw, 640px);
+  background: radial-gradient(circle, var(--wash-2) 0%, transparent 72%);
 }
 
-.grain-overlay {
+/* Hidden YouTube IFrame container (1px offscreen so YT API plays cleanly) */
+.yt-hidden-host {
   position: fixed;
-  inset: 0;
+  left: -9999px;
+  top: -9999px;
+  width: 2px;
+  height: 2px;
+  opacity: 0;
   pointer-events: none;
-  z-index: 1;
-  opacity: 0.036;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.85) 0.6px, transparent 0.6px);
-  background-size: 3px 3px;
 }
 
 /* ==========================================================================
-   Fixed Quiet Topbar
+   Origami Paper Airplane Following Cursor
    ========================================================================== */
-.topbar {
+.paper-plane {
   position: fixed;
   top: 0;
   left: 0;
-  right: 0;
+  z-index: 60;
+  pointer-events: none;
+  color: var(--plane-color);
+  opacity: 0;
+  margin-left: -16px;
+  margin-top: -16px;
+  filter: drop-shadow(0 8px 10px rgba(15, 23, 42, 0.16));
+  transition: opacity 0.35s ease, color 0.5s ease;
+  will-change: transform;
+}
+
+.paper-plane.is-visible {
+  opacity: 1;
+}
+
+.paper-plane.is-rolling svg {
+  animation: planeRoll 0.58s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes planeRoll {
+  0% { transform: scale(1) rotate(0deg); }
+  45% { transform: scale(1.24) rotate(190deg); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+/* ==========================================================================
+   Topbar: Clock, Paper Plane Controls & Sơn Tùng M-TP Music Pill
+   ========================================================================== */
+.topbar {
+  position: relative;
   z-index: 30;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 18px clamp(16px, 3vw, 32px);
+  padding: 16px clamp(14px, 3vw, 28px) 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  pointer-events: none;
+  gap: 10px;
+  flex-wrap: wrap;
 }
 
-.topbar > * {
-  pointer-events: auto;
-}
-
+.topbar-left,
 .topbar-right {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
-  justify-content: flex-end;
 }
 
-.clock-pill {
+.pill {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 8px 14px;
+  gap: 7px;
+  padding: 7px 13px;
   border-radius: 999px;
-  background: var(--chrome-bg);
+  background: var(--chrome);
   border: 1px solid var(--border);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  font-size: 0.83rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 6px 20px rgba(24, 39, 75, 0.05);
   color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
 }
 
 .clock-pill time {
   font-family: "JetBrains Mono", monospace;
-  font-size: 0.82rem;
   color: var(--ink);
+  font-weight: 500;
 }
 
-.divider-line {
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: breathe 2.8s ease-in-out infinite;
+}
+
+.pill-sep {
   width: 1px;
   height: 11px;
   background: var(--border);
 }
 
-.pulse-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 11px var(--accent);
-  animation: softBreath 3.2s ease-in-out infinite;
+.action-pill {
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
 }
 
-.audio-pill {
+.action-pill:hover {
+  transform: translateY(-1px);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.action-pill[aria-pressed="true"] {
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: var(--border-strong);
+}
+
+/* Music Player Pill */
+.music-pill {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 14px;
+  gap: 9px;
+  padding: 5px 12px 5px 6px;
   border-radius: 999px;
-  background: var(--chrome-bg);
+  background: var(--chrome);
   border: 1px solid var(--border);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  color: var(--ink-secondary);
-  font-family: inherit;
-  font-size: 0.82rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+  box-shadow: 0 8px 24px rgba(24, 39, 75, 0.06);
+  transition: border-color 0.25s ease;
 }
 
-.audio-pill:hover {
-  color: var(--ink);
+.music-pill.is-playing {
   border-color: var(--border-strong);
+  background: rgba(255, 255, 255, 0.92);
 }
 
-.audio-pill[aria-pressed="true"] {
-  color: var(--accent);
-  border-color: var(--border-strong);
-  background: var(--accent-soft);
-}
-
-.eq-mini {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 11px;
-}
-
-.eq-mini i {
-  display: block;
-  width: 2.2px;
-  height: 4px;
-  border-radius: 2px;
-  background: currentColor;
-  opacity: 0.7;
-}
-
-.eq-mini.is-playing i {
-  opacity: 1;
-}
-.eq-mini.is-playing i:nth-child(1) { animation: eqPulse 0.85s ease-in-out infinite; }
-.eq-mini.is-playing i:nth-child(2) { animation: eqPulse 0.68s ease-in-out 0.14s infinite; }
-.eq-mini.is-playing i:nth-child(3) { animation: eqPulse 0.96s ease-in-out 0.28s infinite; }
-
-.mood-switcher {
-  display: inline-flex;
-  padding: 3px;
-  border-radius: 999px;
-  background: var(--chrome-bg);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  gap: 2px;
-}
-
-.mood-btn {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  color: var(--ink-muted);
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 500;
-  padding: 6px 12px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: color 0.25s ease, background-color 0.25s ease;
-}
-
-.mood-btn:hover {
-  color: var(--ink);
-}
-
-.mood-btn.is-active {
-  background: var(--accent-soft);
-  color: var(--accent);
-}
-
-/* ==========================================================================
-   Side Bookmark Progress Rail (Bìa -> Mở -> Úp)
-   ========================================================================== */
-.scroll-rail {
-  position: fixed;
-  right: clamp(14px, 2.5vw, 30px);
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 25;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
-
-.rail-step {
-  appearance: none;
-  border: 0;
-  background: transparent;
-  padding: 4px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  cursor: pointer;
-  color: var(--ink-muted);
-  font-family: inherit;
-  transition: color 0.25s ease;
-}
-
-.rail-dot {
-  width: 9px;
-  height: 9px;
+.music-play-btn {
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  border: 1.5px solid var(--ink-muted);
-  background: transparent;
-  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.rail-label {
-  font-size: 0.7rem;
-  letter-spacing: 0.02em;
-}
-
-.rail-step:hover,
-.rail-step.is-active {
-  color: var(--accent);
-}
-
-.rail-step.is-active .rail-dot {
+  border: 0;
   background: var(--accent);
-  border-color: var(--accent);
-  box-shadow: 0 0 12px var(--accent);
-  transform: scale(1.18);
-}
-
-.rail-track {
-  width: 2px;
-  height: 36px;
-  border-radius: 999px;
-  background: var(--border);
-  overflow: hidden;
-  position: relative;
-}
-
-.rail-track i {
-  display: block;
-  width: 100%;
-  height: 0%;
-  background: var(--accent);
-  border-radius: 999px;
-}
-
-/* ==========================================================================
-   Scroll Runway & Sticky 3D Stage
-   ========================================================================== */
-.scroll-runway {
-  position: relative;
-  z-index: 2;
-  height: 310vh;
-}
-
-.sticky-stage {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  min-height: 640px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 74px 20px 30px;
-  gap: 18px;
-  overflow: hidden;
-}
-
-.stage-cue {
-  font-size: 0.84rem;
-  color: var(--ink-muted);
-  text-align: center;
-  min-height: 1.3em;
-  transition: color 0.3s ease, opacity 0.3s ease;
-}
-
-/* ==========================================================================
-   3D Art-Book Folio & Paper-Flip Mechanics (Desktop Two-Page Spread)
-   ========================================================================== */
-.folio-scene {
-  position: relative;
-  perspective: 2200px;
-  perspective-origin: 50% 48%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  max-width: 960px;
-}
-
-.folio-book {
-  position: relative;
-  width: var(--book-w);
-  height: var(--book-h);
-  transform-style: preserve-3d;
-  /* As --flip goes 0 -> 1, shift right by +50% so the open 2-page spread centers cleanly! */
-  transform:
-    translateX(calc(var(--flip) * 50%))
-    rotateX(calc(var(--tilt-x) + var(--curl) * 4.5deg))
-    rotateY(calc(var(--tilt-y) - var(--curl) * 3deg))
-    scale(calc(1 - var(--curl) * 0.025));
-  will-change: transform;
-}
-
-/* Soft grounded drop shadow underneath the book */
-.folio-book::after {
-  content: "";
-  position: absolute;
-  inset: 16px -8px -18px -8px;
-  border-radius: 26px;
-  background: radial-gradient(ellipse at center, rgba(4, 2, 10, 0.66) 0%, transparent 72%);
-  transform: translateZ(-28px) scaleX(calc(1 + var(--flip) * 0.55));
-  transform-origin: left center;
-  pointer-events: none;
-  filter: blur(18px);
-}
-
-/* Stacked Paper Slices on the Right Edge */
-.paper-stack {
-  position: absolute;
-  top: 7px;
-  bottom: 7px;
-  right: -9px;
-  width: 12px;
-  border-radius: 0 12px 12px 0;
-  background:
-    repeating-linear-gradient(
-      90deg,
-      rgba(232, 222, 244, 0.22) 0px,
-      rgba(232, 222, 244, 0.22) 1.5px,
-      rgba(30, 23, 42, 0.9) 1.5px,
-      rgba(30, 23, 42, 0.9) 3.2px
-    );
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
-  border-right: 1px solid rgba(255, 255, 255, 0.16);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.45);
-  transform: translateZ(-2px);
-  pointer-events: none;
-}
-
-/* Bookmark Ribbon */
-.bookmark-ribbon {
-  position: absolute;
-  bottom: -17px;
-  left: 36px;
-  width: 16px;
-  height: 26px;
-  background: linear-gradient(180deg, var(--avatar-plum), var(--accent));
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
-  transform: translateZ(-6px) rotate(calc(var(--curl) * -6deg));
-  opacity: 0.85;
-  pointer-events: none;
-  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
-}
-
-/* --------------------------------------------------------------------------
-   Base Right Page (Hidden Info Sheet — revealed as leaf flips past 90deg)
-   -------------------------------------------------------------------------- */
-.folio-base-page {
-  position: absolute;
-  inset: 0;
-  border-radius: 6px 22px 22px 6px;
-  background: linear-gradient(155deg, var(--page-bg-1), var(--page-bg-2));
-  border: 1px solid var(--border);
-  box-shadow: 0 24px 60px rgba(6, 3, 14, 0.55);
-  overflow: hidden;
-  transform: translateZ(0px);
-}
-
-.page-paper-texture {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.28;
-  background-image:
-    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 30%, rgba(0, 0, 0, 0.18));
-  background-size: 16px 16px, 100% 100%;
-}
-
-/* Book crease shadow along the center spine */
-.spine-shadow-right {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 34px;
-  background: linear-gradient(90deg, rgba(5, 2, 12, 0.58) 0%, rgba(5, 2, 12, 0.16) 45%, transparent 100%);
-  pointer-events: none;
-  z-index: 3;
-}
-
-/* Dynamic cast shadow falling from the turning leaf onto the right page */
-.cast-shadow-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 4;
-  background: linear-gradient(
-    90deg,
-    rgba(6, 3, 14, calc(0.75 * (1 - var(--flip)) + 0.25 * var(--curl))) 0%,
-    rgba(6, 3, 14, calc(0.45 * (1 - var(--flip)))) 48%,
-    transparent 100%
-  );
-  opacity: calc(1 - var(--flip) * 0.95);
-}
-
-.inner-content {
-  position: relative;
-  z-index: 2;
-  height: 100%;
-  padding: 30px 28px 24px 34px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  /* Info gently rises into crisp focus as the paper clears */
-  opacity: clamp(0, calc((var(--flip) - 0.18) * 1.45), 1);
-  transform: translateY(calc((1 - var(--flip)) * 10px));
-}
-
-.inner-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.inner-name {
-  margin: 0;
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 2.15rem;
-  font-weight: 500;
-  line-height: 1.06;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-}
-
-.inner-realname {
-  margin: 5px 0 0;
-  font-size: 0.96rem;
-  color: var(--accent);
-}
-
-.fold-btn {
-  flex: none;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--ink-secondary);
-  font-family: inherit;
-  font-size: 0.78rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.fold-btn:hover {
-  color: var(--accent);
-  border-color: var(--border-strong);
-  background: var(--accent-soft);
-}
-
-.inner-bio {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.68;
-  color: var(--ink-secondary);
-}
-
-.vibe-notes {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.vibe-notes li {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 11px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid var(--border);
-  color: var(--ink-secondary);
-  font-size: 0.78rem;
-}
-
-.vibe-notes svg {
-  color: var(--lavender);
-  flex: none;
-}
-
-/* Social Cards inside the Revealed Page */
-.social-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.social-row {
-  display: flex;
-  align-items: stretch;
-  gap: 7px;
-}
-
-.social-link {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: 16px;
-  text-decoration: none;
-  color: inherit;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-              background-color 0.24s ease,
-              border-color 0.24s ease;
-}
-
-.social-link:hover {
-  transform: translateY(-2px);
-  background: var(--card-hover);
-}
-
-.social-row--tiktok .social-link:hover {
-  border-color: var(--tiktok-ring);
-}
-
-.social-row--facebook .social-link:hover {
-  border-color: var(--fb-ring);
-}
-
-.social-icon {
-  flex: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  color: #fff;
   display: grid;
   place-items: center;
+  cursor: pointer;
+  flex: none;
+  transition: transform 0.2s ease, filter 0.2s ease, background-color 0.4s ease;
 }
 
-.social-icon--tiktok {
-  background: linear-gradient(135deg, rgba(37, 244, 238, 0.16), rgba(254, 44, 85, 0.22));
-  color: #f8f4fc;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+.music-play-btn:hover {
+  transform: scale(1.06);
+  filter: brightness(1.06);
 }
 
-.social-icon--facebook {
-  background: linear-gradient(135deg, rgba(59, 130, 246, 0.24), rgba(37, 99, 235, 0.16));
-  color: #dcebff;
-  border: 1px solid rgba(147, 197, 253, 0.22);
-}
+.music-play-btn .icon-pause { display: none; }
+.music-play-btn[aria-pressed="true"] .icon-play { display: none; }
+.music-play-btn[aria-pressed="true"] .icon-pause { display: block; }
 
-.social-body {
-  min-width: 0;
-  flex: 1;
+.music-meta {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  line-height: 1.35;
+  max-width: 194px;
 }
 
-.social-heading {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.social-platform {
-  font-size: 0.92rem;
+.music-title {
+  font-size: 0.77rem;
   font-weight: 600;
   color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-.social-handle {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.76rem;
-  color: var(--accent);
-}
-
-.social-detail {
-  font-size: 0.77rem;
+.music-artist {
+  font-size: 0.68rem;
   color: var(--ink-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.social-open {
-  flex: none;
-  color: var(--ink-muted);
-  transition: transform 0.22s ease, color 0.22s ease;
-}
-
-.social-link:hover .social-open {
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
   color: var(--accent);
-  transform: translate(2px, -2px);
 }
 
-.copy-btn {
-  flex: none;
-  width: 42px;
-  border-radius: 14px;
-  border: 1px solid var(--border);
-  background: var(--card-bg);
+.eq-bars i {
+  width: 2.5px;
+  height: 4px;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0.45;
+}
+
+.eq-bars.is-playing i { opacity: 1; }
+.eq-bars.is-playing i:nth-child(1) { animation: eqJump 0.72s ease-in-out infinite; }
+.eq-bars.is-playing i:nth-child(2) { animation: eqJump 0.58s ease-in-out 0.14s infinite; }
+.eq-bars.is-playing i:nth-child(3) { animation: eqJump 0.84s ease-in-out 0.26s infinite; }
+
+.music-vol {
+  width: 54px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.music-ext {
   color: var(--ink-muted);
   display: grid;
   place-items: center;
-  cursor: pointer;
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+  padding: 4px;
+  border-radius: 50%;
+  transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.copy-btn:hover {
+.music-ext:hover {
   color: var(--accent);
-  background: var(--card-hover);
-  border-color: var(--border-strong);
+  background: var(--accent-soft);
 }
 
-.inner-footer {
+/* ==========================================================================
+   Main Stage & Four-Season Bookmark Tabs
+   ========================================================================== */
+.stage-main {
+  position: relative;
+  z-index: 10;
+  min-height: calc(100svh - 70px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px 24px;
+  gap: 16px;
+}
+
+.season-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 999px;
+  background: var(--chrome);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 8px 24px rgba(24, 39, 75, 0.05);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.season-tab {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.79rem;
+  font-weight: 500;
+  padding: 7px 13px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
+}
+
+.season-tab:hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.season-tab.is-active {
+  background: #ffffff;
+  color: var(--accent);
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 12px rgba(24, 39, 75, 0.08);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   3D Multi-Page Interactive Art-Book
+   ========================================================================== */
+.book-arena {
+  width: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding-top: 12px;
-  border-top: 1px solid var(--border);
-  font-size: 0.78rem;
-  color: var(--ink-muted);
+  justify-content: center;
+  perspective: 2200px;
+  padding: 6px 0;
 }
 
-.page-folio-num {
-  font-family: "JetBrains Mono", monospace;
-  color: var(--lavender);
+.book-stage {
+  position: relative;
+  width: var(--page-w);
+  height: var(--page-h);
+  transform-style: preserve-3d;
+  transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* --------------------------------------------------------------------------
-   Turning Leaf (3D Paper Flip Sheet: Front Cover + Back Inner Left Page)
-   -------------------------------------------------------------------------- */
-.folio-leaf {
+/* When opened (pages 1..4), shift +50% right so the 2-page spread sits dead-center! */
+.book-stage[data-open="true"] {
+  transform: translateX(50%);
+}
+
+.book-shell {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.18s ease-out;
+}
+
+.book-shadow {
+  position: absolute;
+  inset: 20px -10px -20px -10px;
+  border-radius: 26px;
+  background: radial-gradient(ellipse at center, rgba(30, 41, 59, 0.22) 0%, transparent 72%);
+  transform: translateZ(-24px);
+  filter: blur(18px);
+  pointer-events: none;
+  transition: transform 0.7s ease, inset 0.7s ease;
+}
+
+.book-stage[data-open="true"] .book-shadow {
+  inset: 22px -12px -22px calc(-100% - 12px);
+}
+
+.paper-edge-right {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  right: -10px;
+  width: 12px;
+  border-radius: 0 10px 10px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff 0px,
+    #ffffff 2px,
+    #d8dfe8 2px,
+    #d8dfe8 3.5px
+  );
+  border: 1px solid rgba(30, 41, 54, 0.12);
+  border-left: 0;
+  transform: translateZ(-2px);
+  pointer-events: none;
+}
+
+.bookmark-tail {
+  position: absolute;
+  bottom: -18px;
+  left: 34px;
+  width: 15px;
+  height: 26px;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 76%, 0 100%);
+  transform: translateZ(-5px);
+  transition: background-color 0.5s ease;
+  pointer-events: none;
+}
+
+/* Base Right Page (Spread 4 — Winter Discord) */
+.page-base {
+  position: absolute;
+  inset: 0;
+  border-radius: 6px 22px 22px 6px;
+  border: 1px solid rgba(30, 41, 54, 0.1);
+  box-shadow: 0 18px 46px rgba(24, 39, 75, 0.11);
+  overflow: hidden;
+  transform: translateZ(0px);
+}
+
+/* Turning 3D Leaves */
+.book-leaf {
   position: absolute;
   inset: 0;
   transform-origin: left center;
   transform-style: preserve-3d;
-  /* True physical 176-degree paper turn around the left spine */
-  transform: translateZ(3px) rotateY(calc(var(--flip) * -176deg));
+  transform: rotateY(0deg);
+  transition: transform 0.85s cubic-bezier(0.32, 0.04, 0.18, 1);
   will-change: transform;
-  z-index: 6;
+}
+
+.book-leaf.is-flipped {
+  transform: rotateY(-178deg);
 }
 
 .leaf-face {
@@ -806,86 +527,114 @@ body {
   inset: 0;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  border: 1px solid rgba(30, 41, 54, 0.1);
   overflow: hidden;
 }
 
-/* FRONT FACE: Closed Tactile Book Cover */
 .leaf-face--front {
   border-radius: 6px 22px 22px 6px;
-  background: linear-gradient(155deg, var(--cover-bg-1), var(--cover-bg-2));
-  border: 1px solid var(--border);
-  box-shadow:
-    inset 1px 0 0 rgba(255, 255, 255, 0.1),
-    0 24px 60px rgba(5, 2, 12, 0.56);
+  box-shadow: 0 16px 40px rgba(24, 39, 75, 0.1);
+}
+
+.leaf-face--back {
+  transform: rotateY(180deg);
+  border-radius: 22px 6px 6px 22px;
+  box-shadow: -12px 16px 36px rgba(24, 39, 75, 0.09);
+}
+
+.page-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(30, 41, 54, 0.045) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.spine-shade-right {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 28px;
+  background: linear-gradient(90deg, rgba(24, 39, 75, 0.13) 0%, rgba(24, 39, 75, 0.03) 46%, transparent 100%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.spine-shade-left {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 28px;
+  background: linear-gradient(270deg, rgba(24, 39, 75, 0.13) 0%, rgba(24, 39, 75, 0.03) 46%, transparent 100%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.turn-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.32) 0%, transparent 45%);
+  z-index: 3;
+}
+
+/* ==========================================================================
+   Four-Season Page Palettes (Airy, Clean, Distinct)
+   ========================================================================== */
+.cover-face {
+  background: linear-gradient(155deg, #ffffff 0%, #f1f7f7 56%, #f8f1eb 100%);
   cursor: pointer;
-  transition: border-color 0.3s ease;
 }
 
-.leaf-face--front:hover {
-  border-color: var(--border-strong);
+.page-theme--spring,
+.page-theme--spring-left {
+  background: linear-gradient(155deg, #fffdfd 0%, #fff2f6 58%, #f8f2fa 100%);
 }
 
-/* Bookbinding cloth spine groove on left edge of cover */
+.page-theme--summer,
+.page-theme--summer-left {
+  background: linear-gradient(155deg, #ffffff 0%, #edf8fe 58%, #f2fcf7 100%);
+}
+
+.page-theme--autumn,
+.page-theme--autumn-left {
+  background: linear-gradient(155deg, #fffdf9 0%, #fdf2e4 60%, #f7ebde 100%);
+}
+
+.page-theme--winter,
+.page-theme--winter-left {
+  background: linear-gradient(155deg, #fbfcff 0%, #eef3fc 58%, #e9eefb 100%);
+}
+
+/* ==========================================================================
+   Cover Styling (Leaf 0 Front)
+   ========================================================================== */
 .cover-spine {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 0;
-  width: 24px;
-  background: linear-gradient(
-    90deg,
-    rgba(255, 255, 255, 0.11) 0%,
-    rgba(0, 0, 0, 0.32) 38%,
-    rgba(255, 255, 255, 0.06) 66%,
-    rgba(0, 0, 0, 0.24) 84%,
-    transparent 100%
-  );
-  border-right: 1px solid rgba(255, 255, 255, 0.05);
-  pointer-events: none;
-  z-index: 2;
+  width: 20px;
+  background: linear-gradient(90deg, rgba(61, 122, 130, 0.2), rgba(61, 122, 130, 0.05) 65%, transparent);
+  border-right: 1px solid rgba(61, 122, 130, 0.14);
 }
 
-.cover-inset-border {
+.cover-frame-line {
   position: absolute;
-  inset: 14px 14px 14px 30px;
+  inset: 14px 14px 14px 28px;
   border-radius: 14px;
-  border: 1px solid var(--hairline-gold);
+  border: 1px solid rgba(61, 122, 130, 0.18);
   pointer-events: none;
-  z-index: 2;
 }
 
-/* Moving specular paper light sheen as the leaf turns through mid-angle */
-.page-sheen {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 5;
-  background: linear-gradient(
-    108deg,
-    transparent 20%,
-    rgba(255, 244, 236, 0.22) 48%,
-    rgba(255, 255, 255, 0.04) 64%,
-    rgba(0, 0, 0, 0.28) 100%
-  );
-  opacity: calc(var(--curl) * 0.92);
-  transform: translateX(calc((0.5 - var(--flip)) * 35%));
-}
-
-.page-sheen--back {
-  background: linear-gradient(
-    72deg,
-    rgba(0, 0, 0, 0.32) 0%,
-    transparent 38%,
-    rgba(255, 244, 236, 0.2) 55%,
-    transparent 82%
-  );
-}
-
-.cover-body {
+.cover-pad {
   position: relative;
-  z-index: 3;
+  z-index: 5;
   height: 100%;
-  padding: 28px 30px 28px 44px;
+  padding: 28px 30px 26px 40px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -893,388 +642,570 @@ body {
   text-align: center;
 }
 
-.cover-top-meta {
+.cover-top {
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.8rem;
-}
-
-.cover-handle {
-  font-family: "JetBrains Mono", monospace;
-  color: var(--accent);
-}
-
-.cover-greeting {
+  font-size: 0.78rem;
   color: var(--ink-muted);
 }
 
-.cover-art-frame {
-  position: relative;
-  width: 244px;
-  height: 244px;
-  padding: 10px;
-  border-radius: 22px;
-  background: linear-gradient(155deg, rgba(106, 82, 118, 0.56), rgba(24, 18, 34, 0.82));
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 18px 40px rgba(8, 4, 16, 0.45);
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+.cover-tag {
+  font-family: "JetBrains Mono", monospace;
+  color: #3d7a82;
+  font-weight: 500;
 }
 
-.leaf-face--front:hover .cover-art-frame {
-  transform: translateY(-3px) scale(1.015);
+.cover-portrait {
+  width: 184px;
+  height: 184px;
+  border-radius: 26px;
+  padding: 6px;
+  background: #ffffff;
+  border: 1px solid rgba(61, 122, 130, 0.2);
+  box-shadow: 0 18px 34px rgba(30, 41, 54, 0.12);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.cover-avatar {
-  display: block;
+.cover-face:hover .cover-portrait {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.cover-portrait img {
   width: 100%;
   height: 100%;
-  border-radius: 14px;
   object-fit: cover;
-  background-color: var(--avatar-plum);
+  border-radius: 20px;
+  display: block;
 }
 
-.cover-art-gloss {
-  position: absolute;
-  inset: 10px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16), transparent 45%, rgba(12, 8, 22, 0.24));
-  pointer-events: none;
-}
-
-.cover-title-block {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.cover-name {
+.cover-heading h1 {
   margin: 0;
   font-family: "Fraunces", Georgia, serif;
-  font-size: 2.55rem;
+  font-size: 2.3rem;
   font-weight: 500;
-  line-height: 1.05;
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 
-.cover-subtitle {
-  margin: 0;
+.cover-heading p {
+  margin: 6px 0 0;
   font-size: 0.86rem;
-  color: var(--ink-muted);
+  color: var(--ink-secondary);
 }
 
-.cover-action-row {
+.cover-seasons-dots {
   display: flex;
-  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
   justify-content: center;
 }
 
-.seal-pill {
+.cover-seasons-dots span {
+  font-size: 0.74rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(30, 41, 54, 0.08);
+  color: var(--ink-secondary);
+}
+
+.cover-open-cta {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 10px 20px;
   border-radius: 999px;
-  background: var(--accent-soft);
-  border: 1px solid var(--border-strong);
-  color: var(--accent);
-  font-size: 0.86rem;
-  font-weight: 500;
-  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+  background: #3d7a82;
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  box-shadow: 0 10px 22px rgba(61, 122, 130, 0.25);
+  transition: transform 0.22s ease, background-color 0.22s ease;
 }
 
-.leaf-face--front:hover .seal-pill {
-  background: var(--accent);
-  color: #191322;
-  transform: translateY(-1px);
+.cover-face:hover .cover-open-cta {
+  transform: translateX(3px);
+  background: #2f656c;
 }
 
-/* Tactile Paper-Curl Dog-Ear on bottom-right corner of cover */
-.page-curl-corner {
+.corner-hint {
   position: absolute;
   right: 0;
   bottom: 0;
-  width: 34px;
-  height: 34px;
-  z-index: 4;
-  background: linear-gradient(
-    315deg,
-    rgba(14, 10, 22, 0.72) 0%,
-    rgba(14, 10, 22, 0.72) 48%,
-    rgba(242, 198, 182, 0.28) 50%,
-    rgba(255, 255, 255, 0.08) 64%,
-    transparent 100%
-  );
-  border-top-left-radius: 10px;
-  transition: width 0.3s cubic-bezier(0.22, 1, 0.36, 1), height 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  width: 38px;
+  height: 38px;
+  background: linear-gradient(135deg, transparent 48%, rgba(61, 122, 130, 0.12) 50%, rgba(255, 255, 255, 0.9) 100%);
+  border-top-left-radius: 12px;
   pointer-events: none;
 }
 
-.leaf-face--front:hover .page-curl-corner {
-  width: 48px;
-  height: 48px;
-}
-
-/* BACK FACE: Left Inner Page (Visible when book is opened on desktop) */
-.leaf-face--back {
-  transform: rotateY(180deg);
-  border-radius: 22px 6px 6px 22px;
-  background: linear-gradient(205deg, var(--page-bg-1), var(--page-bg-2));
-  border: 1px solid var(--border);
-  box-shadow: 0 24px 60px rgba(6, 3, 14, 0.52);
-}
-
-.spine-shadow-left {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: 34px;
-  background: linear-gradient(270deg, rgba(5, 2, 12, 0.56) 0%, rgba(5, 2, 12, 0.14) 45%, transparent 100%);
-  pointer-events: none;
-  z-index: 3;
-}
-
-.back-inner {
+/* ==========================================================================
+   Inner Page Layout (Left Showcase & Right Profile Card)
+   ========================================================================== */
+.page-pad {
   position: relative;
-  z-index: 2;
+  z-index: 5;
   height: 100%;
-  padding: 30px 34px 24px 28px;
+  padding: 24px 26px 22px 30px;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.left-spread {
+  padding: 24px 30px 22px 26px;
+  align-items: center;
+  text-align: center;
+}
+
+.page-head {
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 8px;
 }
 
-/* Polaroid Art Print pinned on left inner page */
-.polaroid-card {
-  position: relative;
-  width: 248px;
-  padding: 12px 12px 14px;
-  border-radius: 16px;
-  background: rgba(246, 240, 252, 0.07);
-  border: 1px solid var(--border);
-  box-shadow: 0 18px 36px rgba(6, 3, 14, 0.38);
-  transform: rotate(-1.8deg);
-  cursor: pointer;
-  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
+.season-chip {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
 }
 
-.polaroid-card:hover {
-  transform: rotate(0deg) translateY(-2px);
-  border-color: var(--border-strong);
+.season-chip--spring { background: rgba(217, 91, 132, 0.12); color: #b83d66; }
+.season-chip--summer { background: rgba(29, 126, 214, 0.12); color: #1666b0; }
+.season-chip--autumn { background: rgba(200, 100, 40, 0.13); color: #a84d1a; }
+.season-chip--winter { background: rgba(85, 98, 234, 0.13); color: #3f4bc4; }
+
+.page-code {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
 }
 
-.washi-tape {
-  position: absolute;
-  top: -10px;
-  left: 50%;
-  transform: translateX(-50%) rotate(2deg);
-  width: 72px;
-  height: 20px;
-  border-radius: 3px;
-  background: rgba(242, 198, 182, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(4px);
-}
-
-.polaroid-photo {
+/* Left Page Seasonal Banner & Interactive Polaroid */
+.season-banner {
   width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  position: relative;
   overflow: hidden;
-  background-color: var(--avatar-plum);
+  border: 1px solid rgba(30, 41, 54, 0.08);
 }
 
-.polaroid-photo img {
-  display: block;
+.season-banner--spring { background: linear-gradient(120deg, rgba(248, 180, 204, 0.35), rgba(212, 238, 218, 0.35)); }
+.season-banner--summer { background: linear-gradient(120deg, rgba(132, 204, 250, 0.35), rgba(254, 224, 150, 0.38)); }
+.season-banner--autumn { background: linear-gradient(120deg, rgba(245, 178, 120, 0.38), rgba(140, 160, 210, 0.28)); }
+.season-banner--winter { background: linear-gradient(120deg, rgba(114, 126, 236, 0.25), rgba(190, 216, 248, 0.4)); }
+
+.moon-orb {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff, #dbe6ff);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.9);
+}
+
+.season-poetic {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.polaroid-frame {
+  width: 214px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 10px 10px 12px;
+  border: 1px solid rgba(30, 41, 54, 0.09);
+  box-shadow: 0 14px 28px rgba(24, 39, 75, 0.1);
+  cursor: pointer;
+  transform: rotate(-1.5deg);
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+}
+
+.polaroid-frame:hover {
+  transform: rotate(0deg) translateY(-4px) scale(1.02);
+  box-shadow: 0 20px 36px rgba(24, 39, 75, 0.14);
+}
+
+.polaroid-pic {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+
+.polaroid-pic img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.polaroid-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-top: 10px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 0.76rem;
-  color: var(--ink-secondary);
-}
-
-.reaction-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  overflow: hidden;
-  border-radius: 16px;
-}
-
-.reaction-bubble {
-  position: absolute;
-  padding: 5px 11px;
-  border-radius: 999px;
-  background: rgba(18, 14, 26, 0.92);
-  border: 1px solid var(--border-strong);
-  color: var(--accent);
-  font-size: 0.78rem;
-  font-weight: 500;
-  white-space: nowrap;
-  animation: floatUpFade 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-/* In-Book Lo-fi Soundscape Deck */
-.book-lofi-deck {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  padding: 11px 13px;
-  border-radius: 16px;
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-}
-
-.deck-play-btn {
-  flex: none;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  background: var(--accent-soft);
-  color: var(--accent);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
-}
-
-.deck-play-btn:hover {
-  transform: scale(1.06);
-  background: var(--accent);
-  color: #181220;
-}
-
-.deck-play-btn .icon-pause {
-  display: none;
-}
-
-.deck-play-btn[aria-pressed="true"] .icon-play {
-  display: none;
-}
-
-.deck-play-btn[aria-pressed="true"] .icon-pause {
   display: block;
 }
 
-.deck-meta {
-  min-width: 0;
-  flex: 1;
+.polaroid-pic--steam {
+  box-shadow: inset 0 0 0 2px rgba(59, 130, 246, 0.35);
+}
+
+.steam-lv-pill {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.84);
+  color: #f8fafc;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  border: 1px solid rgba(244, 114, 182, 0.55);
+}
+
+.online-status-dot {
+  position: absolute;
+  right: 9px;
+  bottom: 9px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #23a55a;
+  border: 2.5px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.polaroid-meta {
+  margin-top: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--ink-secondary);
+  font-weight: 500;
+  padding: 0 3px;
+}
+
+.season-note {
+  margin: 0;
+  font-size: 0.83rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  max-width: 31ch;
+}
+
+.left-foot-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  padding-top: 8px;
+  width: 100%;
+  border-top: 1px solid rgba(30, 41, 54, 0.08);
+}
+
+/* Right Page Profile Card Content */
+.profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  flex: none;
+  color: #ffffff;
+  box-shadow: 0 10px 20px rgba(24, 39, 75, 0.14);
+}
+
+.brand-badge--tiktok { background: linear-gradient(135deg, #161823, #3c1e3a 60%, #e84b7a); }
+.brand-badge--facebook { background: linear-gradient(135deg, #2563eb, #38bdf8); }
+.brand-badge--steam { background: linear-gradient(135deg, #172554, #2a475e 65%, #d97736); }
+.brand-badge--discord { background: linear-gradient(135deg, #4752c4, #7c8cf8); }
+
+.profile-title {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.68rem;
+  font-weight: 600;
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+.profile-sub {
+  margin: 4px 0 0;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.profile-sub code {
+  font-family: "JetBrains Mono", monospace;
+  color: var(--ink-secondary);
+  background: rgba(30, 41, 54, 0.05);
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+}
+
+.profile-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.66;
+  color: var(--ink-secondary);
+}
+
+.steam-quote {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.74);
+  border-left: 3px solid #c86428;
+  font-family: "Fraunces", Georgia, serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.discord-bio-box {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(85, 98, 234, 0.16);
+}
+
+.discord-cn {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.discord-kaomoji {
+  margin: 5px 0 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.82rem;
+  color: #5562ea;
+}
+
+.game-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.game-chip {
+  font-size: 0.74rem;
+  font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(30, 41, 54, 0.09);
+  color: var(--ink-secondary);
+}
+
+.game-chip--more {
+  color: #4f5be0;
+  background: rgba(85, 98, 234, 0.1);
+  border-color: rgba(85, 98, 234, 0.2);
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stat-cell {
+  padding: 10px 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(30, 41, 54, 0.08);
+  text-align: center;
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
 
-.deck-title {
-  font-size: 0.84rem;
-  font-weight: 500;
+.stat-cell strong {
+  font-size: 0.9rem;
   color: var(--ink);
+  font-weight: 600;
 }
 
-.deck-sub {
-  font-size: 0.75rem;
+.stat-cell span {
+  font-size: 0.7rem;
   color: var(--ink-muted);
 }
 
-.rain-toggle-btn {
-  flex: none;
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--ink-muted);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+/* Interactive Buttons inside Pages */
+.cta-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
-.rain-toggle-btn:hover {
-  color: var(--ink);
-}
-
-.rain-toggle-btn.is-on {
-  color: var(--lavender);
-  border-color: var(--border);
-  background: rgba(255, 255, 255, 0.04);
-}
-
-.back-whisper {
-  margin: 0;
-  font-size: 0.78rem;
-  color: var(--ink-muted);
-  text-align: center;
-}
-
-/* ==========================================================================
-   Bottom Scroll Prompt
-   ========================================================================== */
-.scroll-hint {
+.primary-btn {
+  width: 100%;
+  border: 0;
+  text-decoration: none;
+  padding: 12px 16px;
+  border-radius: 14px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  font-size: 0.8rem;
-  color: var(--ink-muted);
-  opacity: 0.88;
-}
-
-.scroll-mouse {
-  width: 16px;
-  height: 24px;
-  border-radius: 999px;
-  border: 1.5px solid var(--ink-muted);
-  display: flex;
   justify-content: center;
-  padding-top: 4px;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
 }
 
-.scroll-mouse i {
-  width: 2.5px;
-  height: 5px;
-  border-radius: 2px;
-  background: var(--accent);
-  animation: scrollBob 1.9s ease-in-out infinite;
+.primary-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.05);
+}
+
+.primary-btn--spring { background: linear-gradient(135deg, #df5c86, #ee7898); box-shadow: 0 10px 20px rgba(217, 91, 132, 0.24); }
+.primary-btn--summer { background: linear-gradient(135deg, #1d7ed6, #35a2e8); box-shadow: 0 10px 20px rgba(29, 126, 214, 0.24); }
+.primary-btn--autumn { background: linear-gradient(135deg, #c86428, #de8342); box-shadow: 0 10px 20px rgba(200, 100, 40, 0.24); }
+.primary-btn--winter { background: linear-gradient(135deg, #5562ea, #7582f5); box-shadow: 0 10px 20px rgba(85, 98, 234, 0.24); }
+
+.secondary-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.ghost-btn {
+  appearance: none;
+  border: 1px solid rgba(30, 41, 54, 0.11);
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--ink-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 9px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.ghost-btn:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.page-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 10px;
+  border-top: 1px solid rgba(30, 41, 54, 0.08);
+}
+
+.mini-nav-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.mini-nav-btn:hover {
+  color: var(--ink);
+  background: rgba(30, 41, 54, 0.05);
+}
+
+.mini-nav-btn--accent {
+  color: var(--accent);
 }
 
 /* ==========================================================================
-   Focus & Toast
+   Bottom Book Navigation Bar & Toast
    ========================================================================== */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
+.book-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ctrl-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--chrome);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 9px 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(24, 39, 75, 0.06);
+  transition: transform 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.ctrl-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+}
+
+.ctrl-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.page-indicator {
+  font-size: 0.8rem;
+  color: var(--ink-secondary);
+  min-width: 210px;
+  text-align: center;
 }
 
 .toast {
   position: fixed;
   left: 50%;
-  bottom: 24px;
+  bottom: 66px;
+  z-index: 80;
   transform: translate(-50%, 16px);
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: rgba(20, 15, 30, 0.95);
-  border: 1px solid var(--border-strong);
-  color: var(--ink);
-  font-size: 0.84rem;
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.44);
   opacity: 0;
   pointer-events: none;
-  z-index: 50;
-  transition: opacity 0.26s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(24, 34, 48, 0.92);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 500;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.24);
+  transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
 .toast.is-visible {
@@ -1282,133 +1213,61 @@ body {
   transform: translate(-50%, 0);
 }
 
-/* ==========================================================================
-   Keyframes
-   ========================================================================== */
-@keyframes softBreath {
-  0%, 100% { opacity: 0.68; transform: scale(0.94); }
-  50% { opacity: 1; transform: scale(1.14); }
+@keyframes breathe {
+  0%, 100% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.25); opacity: 1; }
 }
 
-@keyframes eqPulse {
+@keyframes eqJump {
   0%, 100% { height: 4px; }
-  50% { height: 11px; }
-}
-
-@keyframes floatUpFade {
-  0% { opacity: 0; transform: translate(-50%, 8px) scale(0.9); }
-  20% { opacity: 1; transform: translate(-50%, -8px) scale(1); }
-  100% { opacity: 0; transform: translate(-50%, -56px) scale(0.95); }
-}
-
-@keyframes scrollBob {
-  0%, 100% { transform: translateY(0); opacity: 0.9; }
-  55% { transform: translateY(6px); opacity: 0.3; }
+  50% { height: 12px; }
 }
 
 /* ==========================================================================
-   Responsive Mobile Mode (<= 920px)
-   Single-page crisp 3D flip-away sheet (no horizontal overflow!)
+   Responsive Mobile / Narrow View (Clean Single-Page Book)
    ========================================================================== */
-@media (max-width: 920px) {
+@media (max-width: 900px) {
   :root {
-    --book-w: min(352px, calc(100vw - 32px));
-    --book-h: min(528px, calc(100svh - 175px));
+    --page-w: min(92vw, 410px);
+    --page-h: 530px;
   }
 
-  .scroll-rail {
-    display: none;
+  /* On narrow viewports keep single-page centered instead of 2-page spread */
+  .book-stage[data-open="true"] {
+    transform: translateX(0);
   }
 
-  .topbar {
-    padding: 12px 14px;
-    justify-content: center;
+  .book-stage[data-open="true"] .book-shadow {
+    inset: 20px -10px -20px -10px;
   }
 
-  .clock-pill {
-    display: none;
-  }
-
-  .sticky-stage {
-    padding: 68px 16px 20px;
-    min-height: 580px;
-    gap: 12px;
-  }
-
-  /* On mobile, keep the book centered (no +50% horizontal shift) and flip cover smoothly up-and-away */
-  .folio-book {
-    transform:
-      translateX(0)
-      rotateX(calc(var(--curl) * 4deg))
-      scale(calc(1 - var(--curl) * 0.03));
-  }
-
-  .folio-book::after {
-    transform: translateZ(-24px);
-  }
-
-  .folio-leaf {
-    transform-origin: left center;
-    transform: translateZ(3px) rotateY(calc(var(--flip) * -115deg));
-    opacity: clamp(0, calc(1 - (var(--flip) - 0.52) * 3.2), 1);
-  }
-
-  /* Allow clicking the revealed info underneath once cover flips past halfway */
-  .folio-scene[data-state="open"] .folio-leaf {
+  .book-leaf.is-flipped {
+    transform: rotateY(-102deg);
+    opacity: 0;
     pointer-events: none;
   }
 
-  .cover-body {
-    padding: 22px 22px 22px 34px;
+  .paper-plane {
+    display: none;
   }
 
-  .cover-art-frame {
-    width: min(210px, 52vw);
-    height: min(210px, 52vw);
-  }
-
-  .cover-name {
-    font-size: 2.15rem;
-  }
-
-  .inner-content {
-    padding: 22px 18px 18px 24px;
-    gap: 12px;
-  }
-
-  .inner-name {
-    font-size: 1.85rem;
-  }
-
-  .inner-bio {
-    font-size: 0.84rem;
-    line-height: 1.58;
-  }
-
-  .social-link {
-    padding: 10px 11px;
-    gap: 10px;
-  }
-
-  .social-icon {
-    width: 36px;
-    height: 36px;
-  }
-
-  .copy-btn {
-    width: 38px;
+  .music-vol {
+    display: none;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+@media (max-width: 560px) {
+  .hide-sm { display: none; }
+  .season-tab { padding: 6px 10px; font-size: 0.74rem; }
+  .music-meta { max-width: 136px; }
+  .page-pad { padding: 20px 18px 18px 22px; }
+}
 
-  #ambient-canvas {
-    display: none;
+@media (prefers-reduced-motion: reduce) {
+  .book-stage,
+  .book-leaf,
+  .paper-plane {
+    transition: none !important;
   }
+  .paper-plane { display: none; }
 }
