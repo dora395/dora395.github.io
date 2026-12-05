@@ -2,8 +2,7 @@
   "use strict";
 
   const root = document.documentElement;
-  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const isTouch = window.matchMedia("(pointer: coarse)").matches;
+  const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
   /* ------------------------------------------------------------------------
      1. Live Hai Phong Clock & Greeting
@@ -113,7 +112,6 @@
   const leaves = Array.from(document.querySelectorAll(".book-leaf")).sort(
     (a, b) => Number(a.dataset.leaf) - Number(b.dataset.leaf)
   );
-  const seasonTabs = document.querySelectorAll(".season-tab");
   const prevBtn = document.getElementById("prev-btn");
   const nextBtn = document.getElementById("next-btn");
   const indicatorEl = document.getElementById("page-indicator");
@@ -146,22 +144,15 @@
       leaf.classList.toggle("is-flipped", flipped);
       clearTimeout(leafZTimers.get(idx));
 
-      if (wasFlipped !== flipped && !prefersReducedMotion) {
+      if (wasFlipped !== flipped) {
         leaf.style.zIndex = String(40 + (dirForward ? leaves.length - idx : idx));
         const t = setTimeout(() => {
           leaf.style.zIndex = finalZ;
-        }, 420);
+        }, 440);
         leafZTimers.set(idx, t);
       } else {
         leaf.style.zIndex = finalZ;
       }
-    });
-
-    seasonTabs.forEach((tab) => {
-      const active = Number(tab.dataset.page) === currentPage;
-      tab.classList.toggle("is-active", active);
-      if (active) tab.setAttribute("aria-current", "page");
-      else tab.removeAttribute("aria-current");
     });
 
     if (prevBtn) prevBtn.disabled = currentPage === 0;
@@ -247,7 +238,7 @@
   );
 
   // Subtle 3D tilt on pointer move
-  if (bookShell && !prefersReducedMotion && !isTouch) {
+  if (bookShell && !isTouch) {
     window.addEventListener("pointermove", (e) => {
       const nx = e.clientX / window.innerWidth - 0.5;
       const ny = e.clientY / window.innerHeight - 0.5;
@@ -334,18 +325,18 @@
   const planeToggle = document.getElementById("plane-toggle");
   const wishPlaneBtn = document.getElementById("wish-plane-btn");
 
-  let planeEnabled = !prefersReducedMotion && !isTouch;
+  let planeEnabled = !isTouch;
   if (planeToggle) planeToggle.setAttribute("aria-pressed", String(planeEnabled));
 
   let mouseX = window.innerWidth * 0.5;
   let mouseY = window.innerHeight * 0.5;
-  let planeX = mouseX;
-  let planeY = mouseY;
+  let planeX = mouseX - 24;
+  let planeY = mouseY + 18;
   let planeAngle = -0.35;
   let hasMovedMouse = false;
 
-  if (!isTouch && !prefersReducedMotion) {
-    window.addEventListener("pointermove", (e) => {
+  if (!isTouch) {
+    const onMove = (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
       if (!hasMovedMouse) {
@@ -354,7 +345,9 @@
         planeY = mouseY + 18;
         if (planeEnabled && planeEl) planeEl.classList.add("is-visible");
       }
-    });
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+    window.addEventListener("mousemove", onMove, { passive: true });
 
     window.addEventListener("pointerdown", (e) => {
       if (!planeEnabled || !planeEl) return;
@@ -376,7 +369,7 @@
 
   function createAmbientEngine() {
     const canvas = document.getElementById("ambient-canvas");
-    if (!canvas || prefersReducedMotion) return null;
+    if (!canvas) return null;
     const ctx = canvas.getContext("2d");
 
     let w = 0;
@@ -633,9 +626,9 @@
 
   /* ------------------------------------------------------------------------
      6. Real Music Player: "Ấn Nút Nhớ... Thả Giấc Mơ" — Sơn Tùng M-TP
-        Powered by official YouTube IFrame Player API (videoId: 2jeqQ6Py-o8)
+        Powered by YouTube IFrame Player API (videoId: aTKQHlIG-BM)
      ------------------------------------------------------------------------ */
-  const YT_VIDEO_ID = "2jeqQ6Py-o8";
+  const YT_VIDEO_ID = "aTKQHlIG-BM";
   const musicPill = document.getElementById("music-pill");
   const musicToggle = document.getElementById("music-toggle");
   const musicStatus = document.getElementById("music-status");

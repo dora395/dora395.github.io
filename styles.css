@@ -18,7 +18,7 @@
   --chrome: rgba(255, 255, 255, 0.78);
   --border: rgba(30, 41, 54, 0.1);
   --border-strong: rgba(61, 122, 130, 0.34);
-  --page-w: 424px;
+  --page-w: clamp(340px, 44vw, 424px);
   --page-h: 536px;
 }
 
@@ -142,14 +142,14 @@ body {
   position: fixed;
   top: 0;
   left: 0;
-  z-index: 60;
+  z-index: 999;
   pointer-events: none;
   color: var(--plane-color);
   opacity: 0;
   margin-left: -16px;
   margin-top: -16px;
-  filter: drop-shadow(0 8px 10px rgba(15, 23, 42, 0.16));
-  transition: opacity 0.35s ease, color 0.5s ease;
+  filter: drop-shadow(0 8px 10px rgba(15, 23, 42, 0.2));
+  transition: opacity 0.25s ease, color 0.5s ease;
   will-change: transform;
 }
 
@@ -355,7 +355,7 @@ body {
 }
 
 /* ==========================================================================
-   Main Stage & Four-Season Bookmark Tabs
+   Main Stage
    ========================================================================== */
 .stage-main {
   position: relative;
@@ -365,53 +365,8 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 8px 18px 24px;
-  gap: 16px;
-}
-
-.season-tabs {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px;
-  border-radius: 999px;
-  background: var(--chrome);
-  border: 1px solid var(--border);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: 0 8px 24px rgba(24, 39, 75, 0.05);
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.season-tab {
-  appearance: none;
-  border: 1px solid transparent;
-  background: transparent;
-  color: var(--ink-secondary);
-  font-family: inherit;
-  font-size: 0.79rem;
-  font-weight: 500;
-  padding: 7px 13px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
-}
-
-.season-tab:hover {
-  color: var(--ink);
-  transform: translateY(-1px);
-}
-
-.season-tab.is-active {
-  background: #ffffff;
-  color: var(--accent);
-  border-color: var(--border-strong);
-  box-shadow: 0 4px 12px rgba(24, 39, 75, 0.08);
-  font-weight: 600;
+  padding: 10px 18px 24px;
+  gap: 18px;
 }
 
 /* ==========================================================================
@@ -514,7 +469,8 @@ body {
   transform-origin: left center;
   transform-style: preserve-3d;
   transform: rotateY(0deg);
-  transition: transform 0.85s cubic-bezier(0.32, 0.04, 0.18, 1);
+  opacity: 1;
+  transition: transform 0.88s cubic-bezier(0.28, 0.08, 0.18, 1), opacity 0.24s ease 0s;
   will-change: transform;
 }
 
@@ -1224,15 +1180,15 @@ body {
 }
 
 /* ==========================================================================
-   Responsive Mobile / Narrow View (Clean Single-Page Book)
+   Responsive Mobile / Narrow View (Clean Single-Page Book with Visible Flip)
    ========================================================================== */
-@media (max-width: 900px) {
+@media (max-width: 760px) {
   :root {
     --page-w: min(92vw, 410px);
     --page-h: 530px;
   }
 
-  /* On narrow viewports keep single-page centered instead of 2-page spread */
+  /* On narrow viewports keep single-page centered while still showing full open/close page turn */
   .book-stage[data-open="true"] {
     transform: translateX(0);
   }
@@ -1242,13 +1198,11 @@ body {
   }
 
   .book-leaf.is-flipped {
-    transform: rotateY(-102deg);
+    transform: rotateY(-128deg);
     opacity: 0;
     pointer-events: none;
-  }
-
-  .paper-plane {
-    display: none;
+    /* Delay fade until leaf has visibly swung open past 90deg */
+    transition: transform 0.82s cubic-bezier(0.28, 0.08, 0.18, 1), opacity 0.28s ease 0.46s;
   }
 
   .music-vol {
@@ -1256,18 +1210,14 @@ body {
   }
 }
 
-@media (max-width: 560px) {
-  .hide-sm { display: none; }
-  .season-tab { padding: 6px 10px; font-size: 0.74rem; }
-  .music-meta { max-width: 136px; }
-  .page-pad { padding: 20px 18px 18px 22px; }
+@media (hover: none) and (pointer: coarse) {
+  .paper-plane {
+    display: none;
+  }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .book-stage,
-  .book-leaf,
-  .paper-plane {
-    transition: none !important;
-  }
-  .paper-plane { display: none; }
+@media (max-width: 560px) {
+  .hide-sm { display: none; }
+  .music-meta { max-width: 146px; }
+  .page-pad { padding: 20px 18px 18px 22px; }
 }
