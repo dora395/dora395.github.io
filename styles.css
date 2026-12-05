@@ -168,14 +168,25 @@ body {
 }
 
 /* ==========================================================================
-   Topbar: Clock, Paper Plane Controls & Sơn Tùng M-TP Music Pill
+   Top Credit Line & Topbar: Clock, Paper Plane Controls & Music Pill
    ========================================================================== */
+.site-credit {
+  position: relative;
+  z-index: 31;
+  text-align: center;
+  padding: 10px 16px 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+}
+
 .topbar {
   position: relative;
   z-index: 30;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 16px clamp(14px, 3vw, 28px) 8px;
+  padding: 8px clamp(14px, 3vw, 28px) 8px;
   display: flex;
   align-items: center;
   justify-content: space-between;

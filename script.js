@@ -638,8 +638,10 @@
   let ytPlayer = null;
   let ytReady = false;
   let ytScriptRequested = false;
-  let wantPlay = false;
+  let wantPlay = true;
+  let userPaused = false;
   let isMusicPlaying = false;
+  let waitingForGesture = false;
 
   function setMusicUI(playing, statusText) {
     isMusicPlaying = playing;
@@ -648,6 +650,24 @@
     if (eqBars) eqBars.classList.toggle("is-playing", playing);
     if (musicStatus && statusText) musicStatus.textContent = statusText;
   }
+
+  function unlockAudioOnFirstGesture() {
+    if (userPaused || !wantPlay || !ytReady || !ytPlayer) return;
+    if (isMusicPlaying && !waitingForGesture && !ytPlayer.isMuted()) return;
+    const vol = volumeSlider ? Number(volumeSlider.value) : 55;
+    waitingForGesture = false;
+    try {
+      ytPlayer.unMute();
+      ytPlayer.setVolume(vol);
+      ytPlayer.playVideo();
+    } catch {
+      // Ignore player state errors
+    }
+  }
+
+  ["pointerdown", "click", "keydown", "touchstart", "wheel"].forEach((ev) => {
+    window.addEventListener(ev, unlockAudioOnFirstGesture, { passive: true });
+  });
 
   function loadYouTubeAPI() {
     if (ytScriptRequested) return;
@@ -663,7 +683,7 @@
       width: "2",
       videoId: YT_VIDEO_ID,
       playerVars: {
-        autoplay: 0,
+        autoplay: 1,
         controls: 0,
         loop: 1,
         playlist: YT_VIDEO_ID,
@@ -674,14 +694,33 @@
         onReady: (e) => {
           ytReady = true;
           const vol = volumeSlider ? Number(volumeSlider.value) : 55;
+          if (!wantPlay || userPaused) return;
+          e.target.unMute();
           e.target.setVolume(vol);
-          if (wantPlay) {
-            e.target.playVideo();
-          }
+          e.target.playVideo();
+
+          // If browser autoplay policy blocks unmuted playback on first visit, pre-buffer muted
+          // and unmute seamlessly on the very first tap/click/scroll anywhere on the page.
+          setTimeout(() => {
+            if (userPaused || !wantPlay || !ytPlayer) return;
+            const st = ytPlayer.getPlayerState ? ytPlayer.getPlayerState() : -1;
+            if (st !== window.YT.PlayerState.PLAYING) {
+              waitingForGesture = true;
+              ytPlayer.mute();
+              ytPlayer.playVideo();
+              setMusicUI(false, "Sơn Tùng M-TP · Chạm bất kỳ đâu để bật tiếng");
+            }
+          }, 700);
         },
         onStateChange: (e) => {
           if (e.data === window.YT.PlayerState.PLAYING) {
-            setMusicUI(true, "Sơn Tùng M-TP · Đang phát");
+            if (ytPlayer && ytPlayer.isMuted()) {
+              waitingForGesture = true;
+              setMusicUI(false, "Sơn Tùng M-TP · Chạm bất kỳ đâu để bật tiếng");
+            } else {
+              waitingForGesture = false;
+              setMusicUI(true, "Sơn Tùng M-TP · Đang phát");
+            }
           } else if (e.data === window.YT.PlayerState.PAUSED) {
             setMusicUI(false, "Sơn Tùng M-TP · Đã tạm dừng");
           } else if (e.data === window.YT.PlayerState.BUFFERING) {
@@ -691,31 +730,37 @@
           }
         },
         onError: () => {
-          setMusicUI(false, "Bấm biểu tượng ↗ để mở MV");
-          showToast("Trình duyệt chặn phát nhúng — bấm nút ↗ để mở MV trên YouTube");
+          setMusicUI(false, "Bấm biểu tượng ↗ để mở nhạc");
+          showToast("Trình duyệt chặn phát nhúng — bấm nút ↗ để mở trên YouTube");
         },
       },
     });
   };
 
   if (musicToggle) {
-    musicToggle.addEventListener("click", () => {
+    musicToggle.addEventListener("click", (ev) => {
+      ev.stopPropagation();
       if (!ytReady) {
         wantPlay = !wantPlay;
+        userPaused = !wantPlay;
         if (wantPlay) {
           setMusicUI(false, "Đang kết nối YouTube...");
           loadYouTubeAPI();
         } else {
-          setMusicUI(false, "Sơn Tùng M-TP · Bấm để nghe");
+          setMusicUI(false, "Sơn Tùng M-TP · Đã tạm dừng");
         }
         return;
       }
 
-      if (isMusicPlaying) {
+      if (isMusicPlaying && !waitingForGesture) {
         wantPlay = false;
+        userPaused = true;
         ytPlayer.pauseVideo();
       } else {
         wantPlay = true;
+        userPaused = false;
+        waitingForGesture = false;
+        ytPlayer.unMute();
         ytPlayer.setVolume(volumeSlider ? Number(volumeSlider.value) : 55);
         ytPlayer.playVideo();
       }
@@ -726,13 +771,12 @@
     volumeSlider.addEventListener("input", () => {
       const v = Number(volumeSlider.value);
       if (ytReady && ytPlayer && typeof ytPlayer.setVolume === "function") {
+        if (v > 0 && ytPlayer.isMuted()) ytPlayer.unMute();
         ytPlayer.setVolume(v);
       }
     });
   }
 
-  // Preload YouTube IFrame API quietly after initial render so first click starts instantly
-  window.addEventListener("load", () => {
-    setTimeout(loadYouTubeAPI, 900);
-  });
+  // Load YouTube IFrame API immediately so autoplay starts as fast as possible
+  loadYouTubeAPI();
 })();
