@@ -101,10 +101,10 @@
      ------------------------------------------------------------------------ */
   const SEASONS = [
     { key: "cover", label: "Bìa · Cuộn hoặc bấm để lật từng mùa", themeColor: "#edf4f6" },
-    { key: "spring", label: "Trang 1/4 · Mùa Xuân — TikTok @doracookie", themeColor: "#fdf2f6" },
-    { key: "summer", label: "Trang 2/4 · Mùa Hạ — Facebook duynk1999", themeColor: "#e8f5fc" },
-    { key: "autumn", label: "Trang 3/4 · Mùa Thu — Steam Dora...♫", themeColor: "#fcf2e6" },
-    { key: "winter", label: "Trang 4/4 · Mùa Đông — Discord dora395", themeColor: "#ecf2fc" },
+    { key: "spring", label: "Mùa Xuân — TikTok Dora...♫", themeColor: "#fdf2f6" },
+    { key: "summer", label: "Mùa Hạ — Facebook Nguyễn Khánh Duy", themeColor: "#e8f5fc" },
+    { key: "autumn", label: "Mùa Thu — Steam Dora...♫", themeColor: "#fcf2e6" },
+    { key: "winter", label: "Mùa Đông — Discord dora395", themeColor: "#ecf2fc" },
   ];
 
   const bookStage = document.getElementById("book-stage");

@@ -131,13 +131,13 @@
           <!-- ==========================================================
                BASE PAGE (RIGHT SIDE OF SPREAD 4 — WINTER · DISCORD)
                ========================================================== -->
-          <article class="page-base page-theme--winter" aria-label="Trang 4: Mùa Đông — Discord">
+          <article class="page-base page-theme--winter" aria-label="Mùa Đông — Discord">
             <div class="page-grain" aria-hidden="true"></div>
             <div class="spine-shade-right" aria-hidden="true"></div>
 
             <div class="page-pad">
               <header class="page-head">
-                <span class="season-chip season-chip--winter">❄️ Mùa Đông · Trang 04/04</span>
+                <span class="season-chip season-chip--winter">❄️ Mùa Đông</span>
                 <span class="page-code">DISCORD</span>
               </header>
 
@@ -153,9 +153,18 @@
                 </div>
               </div>
 
-              <div class="discord-bio-box">
-                <p class="discord-cn">我是來自親愛的越南的阮維。</p>
-                <p class="discord-kaomoji">^ ♡ /|\ &nbsp; ૮ - ´) &nbsp; (｀ - 7</p>
+              <div
+                class="discord-cat-card"
+                role="button"
+                tabindex="0"
+                data-spark="winter"
+                data-msg="Mèo Maine Coon mùa đông gửi bạn chút ấm áp ❄️🐾"
+              >
+                <img
+                  src="assets/winter-mainecoon.jpg"
+                  alt="Mèo Maine Coon mùa đông"
+                  loading="lazy"
+                />
               </div>
 
               <div class="game-chips" aria-label="Bộ sưu tập trò chơi trên Discord">
@@ -210,14 +219,14 @@
                ========================================================== -->
           <div class="book-leaf" data-leaf="3">
             <!-- FRONT: RIGHT PAGE OF SPREAD 3 (AUTUMN · STEAM) -->
-            <article class="leaf-face leaf-face--front page-theme--autumn" aria-label="Trang 3: Mùa Thu — Steam">
+            <article class="leaf-face leaf-face--front page-theme--autumn" aria-label="Mùa Thu — Steam">
               <div class="page-grain" aria-hidden="true"></div>
               <div class="spine-shade-right" aria-hidden="true"></div>
               <div class="turn-glare" aria-hidden="true"></div>
 
               <div class="page-pad">
                 <header class="page-head">
-                  <span class="season-chip season-chip--autumn">🍁 Mùa Thu · Trang 03/04</span>
+                  <span class="season-chip season-chip--autumn">🍁 Mùa Thu</span>
                   <span class="page-code">STEAM</span>
                 </header>
 
@@ -332,14 +341,14 @@
                ========================================================== -->
           <div class="book-leaf" data-leaf="2">
             <!-- FRONT: RIGHT PAGE OF SPREAD 2 (SUMMER · FACEBOOK) -->
-            <article class="leaf-face leaf-face--front page-theme--summer" aria-label="Trang 2: Mùa Hạ — Facebook">
+            <article class="leaf-face leaf-face--front page-theme--summer" aria-label="Mùa Hạ — Facebook">
               <div class="page-grain" aria-hidden="true"></div>
               <div class="spine-shade-right" aria-hidden="true"></div>
               <div class="turn-glare" aria-hidden="true"></div>
 
               <div class="page-pad">
                 <header class="page-head">
-                  <span class="season-chip season-chip--summer">☀️ Mùa Hạ · Trang 02/04</span>
+                  <span class="season-chip season-chip--summer">☀️ Mùa Hạ</span>
                   <span class="page-code">FACEBOOK</span>
                 </header>
 
@@ -351,7 +360,6 @@
                   </div>
                   <div>
                     <h2 class="profile-title">Nguyễn Khánh Duy</h2>
-                    <p class="profile-sub"><code>fb.com/duynk1999</code></p>
                   </div>
                 </div>
 
@@ -366,7 +374,7 @@
                   </div>
                   <div class="stat-cell">
                     <strong>1999</strong>
-                    <span>duynk1999</span>
+                    <span>Năm sinh</span>
                   </div>
                   <div class="stat-cell">
                     <strong>Sống chậm</strong>
@@ -375,36 +383,14 @@
                 </div>
 
                 <div class="cta-stack">
-                  <a
-                    href="https://www.facebook.com/duynk1999"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="primary-btn primary-btn--summer"
+                  <button
+                    type="button"
+                    class="primary-btn primary-btn--summer spark-btn"
+                    data-spark="summer"
+                    data-msg="Đã vẫy tay chào Duy giữa nắng hạ ☀️"
                   >
-                    <span>Ghé thăm Facebook</span>
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M7 17L17 7"/><path d="M9 7h8v8"/>
-                    </svg>
-                  </a>
-
-                  <div class="secondary-row">
-                    <button
-                      type="button"
-                      class="ghost-btn copy-trigger"
-                      data-copy="https://www.facebook.com/duynk1999"
-                      data-label="link Facebook Nguyễn Khánh Duy"
-                    >
-                      Sao chép link
-                    </button>
-                    <button
-                      type="button"
-                      class="ghost-btn spark-btn"
-                      data-spark="summer"
-                      data-msg="Đã vẫy tay chào Duy giữa nắng hạ ☀️"
-                    >
-                      Vẫy tay chào 👋
-                    </button>
-                  </div>
+                    Vẫy tay chào 👋
+                  </button>
                 </div>
 
                 <footer class="page-foot">
@@ -453,14 +439,14 @@
                ========================================================== -->
           <div class="book-leaf" data-leaf="1">
             <!-- FRONT: RIGHT PAGE OF SPREAD 1 (SPRING · TIKTOK) -->
-            <article class="leaf-face leaf-face--front page-theme--spring" aria-label="Trang 1: Mùa Xuân — TikTok">
+            <article class="leaf-face leaf-face--front page-theme--spring" aria-label="Mùa Xuân — TikTok">
               <div class="page-grain" aria-hidden="true"></div>
               <div class="spine-shade-right" aria-hidden="true"></div>
               <div class="turn-glare" aria-hidden="true"></div>
 
               <div class="page-pad">
                 <header class="page-head">
-                  <span class="season-chip season-chip--spring">🌸 Mùa Xuân · Trang 01/04</span>
+                  <span class="season-chip season-chip--spring">🌸 Mùa Xuân</span>
                   <span class="page-code">TIKTOK</span>
                 </header>
 
@@ -471,8 +457,8 @@
                     </svg>
                   </div>
                   <div>
-                    <h2 class="profile-title">@doracookie</h2>
-                    <p class="profile-sub">Dora...♫ · Góc video vui &amp; chill</p>
+                    <h2 class="profile-title">Dora...♫</h2>
+                    <p class="profile-sub">Góc video vui &amp; chill</p>
                   </div>
                 </div>
 
@@ -496,37 +482,15 @@
                 </div>
 
                 <div class="cta-stack">
-                  <a
-                    href="https://www.tiktok.com/@doracookie"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="primary-btn primary-btn--spring"
+                  <button
+                    type="button"
+                    class="primary-btn primary-btn--spring spark-btn"
+                    id="tiktok-heart-btn"
+                    data-spark="spring"
+                    data-msg="Cảm ơn bạn đã thả một trái tim mùa xuân 🌸"
                   >
-                    <span>Mở kênh TikTok @doracookie</span>
-                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M7 17L17 7"/><path d="M9 7h8v8"/>
-                    </svg>
-                  </a>
-
-                  <div class="secondary-row">
-                    <button
-                      type="button"
-                      class="ghost-btn copy-trigger"
-                      data-copy="https://www.tiktok.com/@doracookie"
-                      data-label="link TikTok @doracookie"
-                    >
-                      Sao chép link
-                    </button>
-                    <button
-                      type="button"
-                      class="ghost-btn spark-btn"
-                      id="tiktok-heart-btn"
-                      data-spark="spring"
-                      data-msg="Cảm ơn bạn đã thả một trái tim mùa xuân 🌸"
-                    >
-                      Thả tim ♥
-                    </button>
-                  </div>
+                    Thả tim ♥
+                  </button>
                 </div>
 
                 <footer class="page-foot">
@@ -586,8 +550,7 @@
               <div class="turn-glare" aria-hidden="true"></div>
 
               <div class="cover-pad">
-                <div class="cover-top">
-                  <span class="cover-tag">@dora395</span>
+                <div class="cover-top cover-top--single">
                   <span class="cover-greet" id="greeting-text">Chào ngày mới</span>
                 </div>
 
@@ -645,7 +608,7 @@
                     </picture>
                   </div>
                   <div class="polaroid-meta">
-                    <span>dora395</span>
+                    <span>Dora...♫</span>
                     <span>Hải Phòng</span>
                   </div>
                 </div>
