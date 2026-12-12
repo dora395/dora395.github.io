@@ -109,6 +109,7 @@
 
   const bookStage = document.getElementById("book-stage");
   const bookShell = document.getElementById("book-shell");
+  const pageBase = document.querySelector(".page-base");
   const leaves = Array.from(document.querySelectorAll(".book-leaf")).sort(
     (a, b) => Number(a.dataset.leaf) - Number(b.dataset.leaf)
   );
@@ -135,25 +136,68 @@
     if (themeMeta) themeMeta.setAttribute("content", season.themeColor);
     if (bookStage) bookStage.setAttribute("data-open", String(currentPage > 0));
 
-    // Update 3D leaf rotation & prevent mid-turn z-fighting by keeping turning leaves on top past 90deg
+    // Update 3D leaf rotation, true Z-depth, visibility, and active hit-testing faces
+    // Always keep the active right page above the active left page in Z so Chromium 3D hit-testing never steals clicks.
     leaves.forEach((leaf, idx) => {
       const wasFlipped = idx < prevPage;
       const flipped = idx < currentPage;
-      const finalZ = flipped ? String(10 + idx) : String(20 + (leaves.length - idx));
+      const isActiveRight = idx === currentPage;
+      const isActiveLeft = idx === currentPage - 1;
+      const isBuried = !isActiveRight && !isActiveLeft;
 
+      let finalZ;
+      let finalDepth;
+      if (isActiveRight) {
+        finalZ = "30";
+        finalDepth = 14;
+      } else if (isActiveLeft) {
+        finalZ = "25";
+        finalDepth = 10;
+      } else if (flipped) {
+        finalZ = String(10 + idx);
+        finalDepth = 2 + idx;
+      } else {
+        finalZ = String(15 + (leaves.length - idx));
+        finalDepth = 2 + (leaves.length - idx);
+      }
+
+      const frontFace = leaf.querySelector(".leaf-face--front");
+      const backFace = leaf.querySelector(".leaf-face--back");
+
+      leaf.classList.remove("is-buried");
       leaf.classList.toggle("is-flipped", flipped);
+      if (frontFace) frontFace.classList.toggle("is-interactive", isActiveRight);
+      if (backFace) backFace.classList.toggle("is-interactive", isActiveLeft);
       clearTimeout(leafZTimers.get(idx));
 
       if (wasFlipped !== flipped) {
-        leaf.style.zIndex = String(40 + (dirForward ? leaves.length - idx : idx));
+        const turnOrder = dirForward ? leaves.length - idx : idx;
+        leaf.style.zIndex = String(40 + turnOrder);
+        leaf.style.setProperty("--leaf-z", `${18 + turnOrder * 2}px`);
         const t = setTimeout(() => {
           leaf.style.zIndex = finalZ;
-        }, 440);
+          leaf.style.setProperty("--leaf-z", `${finalDepth}px`);
+          if (isBuried) leaf.classList.add("is-buried");
+        }, 460);
         leafZTimers.set(idx, t);
       } else {
         leaf.style.zIndex = finalZ;
+        leaf.style.setProperty("--leaf-z", `${finalDepth}px`);
+        if (isBuried) {
+          const t = setTimeout(() => {
+            leaf.classList.add("is-buried");
+          }, 460);
+          leafZTimers.set(idx, t);
+        }
       }
     });
+
+    if (pageBase) {
+      const isBaseActive = currentPage === leaves.length;
+      pageBase.classList.toggle("is-interactive", isBaseActive);
+      pageBase.style.zIndex = isBaseActive ? "30" : "5";
+      pageBase.style.setProperty("--base-z", isBaseActive ? "14px" : "0px");
+    }
 
     if (prevBtn) prevBtn.disabled = currentPage === 0;
     if (nextBtn) {
@@ -242,8 +286,8 @@
     window.addEventListener("pointermove", (e) => {
       const nx = e.clientX / window.innerWidth - 0.5;
       const ny = e.clientY / window.innerHeight - 0.5;
-      bookShell.style.setProperty("--tilt-y", `${(nx * 5).toFixed(2)}deg`);
-      bookShell.style.setProperty("--tilt-x", `${(-ny * 4).toFixed(2)}deg`);
+      bookShell.style.setProperty("--tilt-y", `${(nx * 3.5).toFixed(2)}deg`);
+      bookShell.style.setProperty("--tilt-x", `${(-ny * 3).toFixed(2)}deg`);
     });
   }
 

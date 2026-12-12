@@ -390,6 +390,8 @@ body {
   justify-content: center;
   perspective: 2200px;
   padding: 6px 0;
+  position: relative;
+  z-index: 10;
 }
 
 .book-stage {
@@ -397,12 +399,13 @@ body {
   width: var(--page-w);
   height: var(--page-h);
   transform-style: preserve-3d;
+  transform: translateZ(60px);
   transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* When opened (pages 1..4), shift +50% right so the 2-page spread sits dead-center! */
 .book-stage[data-open="true"] {
-  transform: translateX(50%);
+  transform: translateX(50%) translateZ(60px);
 }
 
 .book-shell {
@@ -470,7 +473,9 @@ body {
   border: 1px solid rgba(30, 41, 54, 0.1);
   box-shadow: 0 18px 46px rgba(24, 39, 75, 0.11);
   overflow: hidden;
-  transform: translateZ(0px);
+  transform: translateZ(var(--base-z, 0px));
+  z-index: 5;
+  pointer-events: none;
 }
 
 /* Turning 3D Leaves */
@@ -479,14 +484,19 @@ body {
   inset: 0;
   transform-origin: left center;
   transform-style: preserve-3d;
-  transform: rotateY(0deg);
+  transform: translateZ(var(--leaf-z, 2px)) rotateY(0deg);
   opacity: 1;
+  pointer-events: none;
   transition: transform 0.88s cubic-bezier(0.28, 0.08, 0.18, 1), opacity 0.24s ease 0s;
   will-change: transform;
 }
 
 .book-leaf.is-flipped {
-  transform: rotateY(-178deg);
+  transform: translateZ(var(--leaf-z, 2px)) rotateY(-180deg);
+}
+
+.book-leaf.is-buried {
+  visibility: hidden;
 }
 
 .leaf-face {
@@ -496,17 +506,24 @@ body {
   -webkit-backface-visibility: hidden;
   border: 1px solid rgba(30, 41, 54, 0.1);
   overflow: hidden;
+  pointer-events: none;
 }
 
 .leaf-face--front {
   border-radius: 6px 22px 22px 6px;
   box-shadow: 0 16px 40px rgba(24, 39, 75, 0.1);
+  transform: translateZ(0.6px);
 }
 
 .leaf-face--back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(0.6px);
   border-radius: 22px 6px 6px 22px;
   box-shadow: -12px 16px 36px rgba(24, 39, 75, 0.09);
+}
+
+.page-base.is-interactive,
+.leaf-face.is-interactive {
+  pointer-events: auto;
 }
 
 .page-grain {
@@ -1208,7 +1225,7 @@ body {
 
   /* On narrow viewports keep single-page centered while still showing full open/close page turn */
   .book-stage[data-open="true"] {
-    transform: translateX(0);
+    transform: translateX(0) translateZ(60px);
   }
 
   .book-stage[data-open="true"] .book-shadow {
@@ -1216,11 +1233,15 @@ body {
   }
 
   .book-leaf.is-flipped {
-    transform: rotateY(-128deg);
+    transform: translateZ(var(--leaf-z, 2px)) rotateY(-128deg);
     opacity: 0;
     pointer-events: none;
     /* Delay fade until leaf has visibly swung open past 90deg */
     transition: transform 0.82s cubic-bezier(0.28, 0.08, 0.18, 1), opacity 0.28s ease 0.46s;
+  }
+
+  .book-leaf.is-flipped .leaf-face {
+    pointer-events: none;
   }
 
   .music-vol {
