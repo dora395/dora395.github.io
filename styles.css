@@ -1018,6 +1018,10 @@ body {
   gap: 8px;
 }
 
+.stat-grid--two {
+  grid-template-columns: repeat(2, 1fr);
+}
+
 .stat-cell {
   padding: 10px 8px;
   border-radius: 14px;
