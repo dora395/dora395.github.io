@@ -683,22 +683,6 @@ body {
   color: var(--ink-secondary);
 }
 
-.cover-seasons-dots {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.cover-seasons-dots span {
-  font-size: 0.74rem;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.84);
-  border: 1px solid rgba(30, 41, 54, 0.08);
-  color: var(--ink-secondary);
-}
-
 .cover-open-cta {
   display: inline-flex;
   align-items: center;
@@ -990,26 +974,18 @@ body {
   transform: scale(1.04);
 }
 
-.game-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.game-chip {
-  font-size: 0.74rem;
-  font-weight: 500;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(30, 41, 54, 0.09);
-  color: var(--ink-secondary);
-}
-
-.game-chip--more {
-  color: #4f5be0;
-  background: rgba(85, 98, 234, 0.1);
-  border-color: rgba(85, 98, 234, 0.2);
+.discord-poem {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid rgba(85, 98, 234, 0.14);
+  border-left: 3px solid #5562ea;
+  font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  font-style: italic;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--ink);
 }
 
 .stat-grid {
